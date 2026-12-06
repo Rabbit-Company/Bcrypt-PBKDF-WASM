@@ -1,0 +1,7 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": []
+	},
+	"include": ["src/bcrypt-pbkdf.ts", "src/bcrypt_pbkdf_wasm.d.ts"]
+}

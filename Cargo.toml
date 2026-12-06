@@ -1,0 +1,19 @@
+[package]
+name = "bcrypt-pbkdf-wasm"
+version = "1.0.0"
+description = "OpenSSH-compatible bcrypt PBKDF in WebAssembly"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Rabbit-Company/Bcrypt-PBKDF-WASM"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bcrypt-pbkdf = { version = "0.11", features = ["zeroize"] }
+wasm-bindgen = "0.2.130"
+zeroize = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true

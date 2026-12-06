@@ -1,0 +1,50 @@
+{
+	"name": "@rabbit-company/bcrypt-pbkdf",
+	"version": "1.0.0",
+	"description": "OpenSSH-compatible bcrypt PBKDF compiled to WebAssembly from RustCrypto",
+	"main": "./module/bcrypt-pbkdf.js",
+	"types": "./module/bcrypt-pbkdf.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/bcrypt-pbkdf.d.ts",
+			"default": "./module/bcrypt-pbkdf.js"
+		}
+	},
+	"type": "module",
+	"sideEffects": false,
+	"trustedDependencies": [
+		"wasm-pack"
+	],
+	"homepage": "https://github.com/Rabbit-Company/Bcrypt-PBKDF-WASM",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/Bcrypt-PBKDF-WASM.git"
+	},
+	"keywords": [
+		"bcrypt-pbkdf",
+		"openssh",
+		"ssh",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	},
+	"scripts": {
+		"build-rust": "cargo test --release && wasm-pack build --target web --out-name bcrypt_pbkdf_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/bcrypt-pbkdf.js",
+		"module/bcrypt-pbkdf.d.ts"
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/bcrypt-pbkdf",
+	"version": "1.0.0",
+	"exports": "./src/bcrypt-pbkdf.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/bcrypt-pbkdf.ts", "src/bcrypt_pbkdf_wasm.js", "src/bcrypt_pbkdf_wasm.d.ts", "src/bcrypt_pbkdf_wasm_base64.ts"]
+	}
+}
